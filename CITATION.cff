@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the paper and software. The date is provisional and the DOI is a placeholder."
+message: "Please cite the paper and software. The Zenodo DOI identifies the release series."
 type: software
 title: "A008782: spectra of squared cyclic triple sums"
 abstract: "Exact counts for circular permutations through n = 36, with a C17 solver, a C++17 validator, explicit witnesses and Lean arithmetic lemmas."
@@ -7,12 +7,12 @@ authors:
   - family-names: Corti
     given-names: Carlo
     email: carlo.corti@outlook.com
-version: v1.0
+version: v1.0.1
 date-released: 2026-12-30
-license-url: https://github.com/carcorti/A008782/blob/main/LICENSE
+license-url: https://github.com/carcorti/A008782/blob/v1.0.1/LICENSE
 repository-code: https://github.com/carcorti/A008782
-doi: 10.5281/zenodo.xxxxxxxx
-url: https://doi.org/10.5281/zenodo.xxxxxxxx
+doi: 10.5281/zenodo.25784942
+url: https://doi.org/10.5281/zenodo.25784942
 keywords:
   - A008782
   - OEIS
@@ -27,5 +27,5 @@ preferred-citation:
       given-names: Carlo
       email: carlo.corti@outlook.com
   year: 2026
-  doi: 10.5281/zenodo.xxxxxxxx
-  url: https://doi.org/10.5281/zenodo.xxxxxxxx
+  doi: 10.5281/zenodo.25784942
+  url: https://doi.org/10.5281/zenodo.25784942

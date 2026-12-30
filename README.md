@@ -1,6 +1,6 @@
 # A008782 · The spectrum of sums of squared cyclic triple sums
 
-Carlo Corti · [Manuscript source](paper/A008782_v3.tex) · [Counts](data/b008782.txt) · [Validator inputs](data/a008782.txt)
+Carlo Corti · [Paper (PDF)](paper/A008782.pdf) · [LaTeX source](paper/A008782.tex) · [Counts](data/b008782.txt) · [Validator inputs](data/a008782.txt)
 
 For a circular permutation of the labels 0 through n−1, add the squares of all
 n consecutive triple sums. Indices wrap modulo n, even when a window repeats
@@ -106,23 +106,28 @@ A successful comparison is silent. The original two sessions took about
 
 ## Manuscript and formal checks
 
-The LaTeX source includes its bibliography and appendix. To check it without
-producing a PDF, run the following in a separate copy with TeX Live and the
-packages listed in the preamble. The last command requires elan with the
-toolchain in formal/tool.txt already installed. Lean 4.36.0 with Std checks
-eight auxiliary results in formal/Bounds.lean. The finite computation and
-the entire paper are outside that formalization.
+The [paper](paper/A008782.pdf) and its [source](paper/A008782.tex) are
+included. The source contains the bibliography and appendix. To rebuild the
+PDF without overwriting the distributed copy, run the following in a separate
+working copy with TeX Live and the packages listed in the preamble.
+The last command requires elan with the toolchain in formal/tool.txt already
+installed. Lean 4.36.0 with Std checks eight auxiliary results in
+formal/Bounds.lean. These checks cover only the lemmas listed in the paper.
 
 ```sh
-pdflatex -draftmode -halt-on-error -output-directory=paper paper/A008782_v3.tex
-pdflatex -draftmode -halt-on-error -output-directory=paper paper/A008782_v3.tex
+mkdir -p build
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build paper/A008782.tex
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build paper/A008782.tex
 lean +leanprover/lean4:v4.36.0 formal/Bounds.lean
 ```
 
 ## Citation and licence
 
-[CITATION.cff](CITATION.cff) describes the proposed v1.0 release at
-https://github.com/carcorti/A008782. The date 2026-12-30 is provisional.
-The DOI 10.5281/zenodo.xxxxxxxx is a placeholder pending registration.
+Use [CITATION.cff](CITATION.cff) to cite the paper and software.
+[GitHub release v1.0.1](https://github.com/carcorti/A008782/releases/tag/v1.0.1)
+includes the typeset paper. The Zenodo DOI
+[10.5281/zenodo.25784942](https://doi.org/10.5281/zenodo.25784942)
+identifies the release series.
+
 The [MIT + NO CLAUDE License](LICENSE) (MITNC-1.0,
 `LicenseRef-MITNC-1.0`) includes exclusions. Read the full terms before use.

@@ -44,7 +44,7 @@ def score(p):
 
 
 def tables():
-    tex = Path("paper/A008782_v3.tex").read_text()
+    tex = Path("paper/A008782.tex").read_text()
     counts = Path("data/b008782.txt").read_text().strip().splitlines()
     inputs = []
     for n in range(16, 37):
