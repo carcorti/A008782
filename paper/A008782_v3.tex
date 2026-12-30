@@ -1,0 +1,909 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Carlo Corti},pdftitle={The spectrum of sums of squared cyclic triple sums and OEIS A008782}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Spec}{\mathcal S}
+\setlength{\emergencystretch}{2em}
+\title{The spectrum of sums of squared cyclic triple sums and OEIS A008782}
+\author{Carlo Corti\\Independent researcher\\\texttt{carlo.corti@outlook.com}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Square the sum of each three consecutive labels in a circular permutation
+of $0,\ldots,n-1$ and add the squares. For $n\ge5$ the maximum is
+$H_n=9\sum_{j=0}^{n-1}j^2-24n+56$. For $n\ge6$ the next score
+of the correct parity, $H_n-2$, is impossible, whereas $H_n-4$ occurs. Majorization forces
+a single unit transfer between two window sums, and the three windows
+through the smallest label obstruct that transfer.
+For $16\le n\le36$ this is the only gap on the parity lattice between
+the extrema. The computer-assisted proof uses exhaustive searches
+below a small energy threshold and explicit permutations for every
+attained score. At $n=20$ this proves the optimality of Brown's
+examples with scores $19874$ and $25406$ on labels 1 through 20. The computation gives twenty further terms of A008782 relative
+to the table through 16, ending at $a(36)=17054$.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 05A15. Secondary 05-04, 05A05, 05A20, 90C39.
+
+\smallskip
+\noindent\textbf{Key words and phrases.}
+Circular permutations, consecutive sums, majorization, attainable scores,
+dynamic programming.
+
+\section{One gap below the maximum}
+Let $n\ge1$, $m=n-1$, and let $x=(x_0,\ldots,x_m)$ permute the integers
+from $0$ to $m$. Position indices run from $0$ to $n-1$ and are reduced modulo $n$. Ranks in sorted lists start at one. Write
+\[
+ t_i=x_i+x_{i+1}+x_{i+2},\qquad S(x)=\sum_{i=0}^{n-1}t_i^2,\qquad
+ \Spec_n=\{S(x):x\text{ as above}\}.
+\]
+Put $L_n=\min\Spec_n$, $H_n=\max\Spec_n$, $\sigma=nm/2$ and
+$Q=nm(2n-1)/6$. Each label occurs three times, counting repetitions.
+Thus $\sum_i t_i=3\sigma$ and $S\equiv3\sigma\pmod2$. The question in
+A008782~\cite{oeis} is how many points of this lattice occur.
+
+\begin{theorem}\label{top}
+For $n\ge5$, $H_n=9Q-24n+56$. For $n\ge6$ the two largest
+distinct scores are $H_n$ and $H_n-4$. In particular $H_n-2\notin\Spec_n$.
+At $n=5$ the score $H_5-2$ occurs.
+\end{theorem}
+\begin{theorem}[Computer-assisted]\label{finite}
+For every $16\le n\le36$, with the endpoints in Table~\ref{results},
+\[
+ \Spec_n=\{L_n,L_n+2,\ldots,H_n\}\setminus\{H_n-2\},
+ \qquad a(n)=|\Spec_n|=\frac{H_n-L_n}{2}.
+\]
+\end{theorem}
+
+Theorem~\ref{top} has a purely combinatorial proof. Theorem~\ref{finite}
+also requires an exhaustive exclusion below each proposed minimum and
+one witness per remaining lattice point. The exclusion uses both
+step-three variation and a rotation of the cyclic order. Section~\ref{cert} separates
+these checks. Appendix~\ref{inputs} supplies the orders needed to
+reproduce them without the production search.
+
+The lower endpoint 16 of this interval has a concrete reason.
+The full subset calculation below gives only the upper gap for
+$10\le n\le14$, but at 15 it gives
+\[
+ L_{15}=6627,\quad H_{15}=8831,\quad
+ \{6627,6629,\ldots,8831\}\setminus\Spec_{15}=\{6629,8829\}.
+\]
+Thus $a(15)=1103-2=1101$. The first step above the minimum can
+fail as well as the last step below the maximum.
+
+The entry of Olivier G\'erard and its revision history~\cite{oeis}
+record extensions by Reiner Martin (May 19, 2001), Sean A. Irvine
+($11$--$13$, May 5, 2010) and Donovan Johnson ($14$--$16$, November 30,
+2010). Both the initial table and the online table checked on December
+29, 2026 end at $1354$. The permutation programs recorded in the entry~\cite{oeis} by R. J. Mathar
+(Maple, June 18, 2007) and Jean-Fran\c{c}ois Alcover (Mathematica
+translation, January 13, 2014) loop through 20 and 10 respectively. A loop limit
+in a program gives no additional tabulated values. We use 16 as an
+overlap and report 17 through 36 relative to this baseline, without claiming priority.
+
+For $n=1,2$ the windows revisit positions, giving scores $0$ and
+$1^2+2^2=5$, respectively. At $n=3$ each window sums to 3, and at
+$n=4$ the four sums are $6-j$ for $0\le j\le3$. Hence all four
+cardinalities are one. Rotation and reversal preserve the multiset
+of window sums. Complementing labels by $x_i\mapsto m-x_i$ replaces
+$t_i$ by $3m-t_i$ and preserves $S$ since the mean is $3m/2$.
+Writing $V_j=\sum_i(x_{i+j}-x_i)^2$, expansion gives
+\begin{equation}\label{expand}
+ S=3Q+4\sum_i x_ix_{i+1}+2\sum_i x_ix_{i+2}=9Q-2V_1-V_2.
+\end{equation}
+These identities hold even for repeated positions, counting products
+with multiplicity. Indeed each window has two adjacent products and one outer product,
+and $V_j=2Q-2\sum_i x_ix_{i+j}$.
+
+\subsection*{Pairs, triples and dartboards}
+In Brown's notation~\cite{brown} our count $a(n)$ is $v(2,3,n)$.
+For the pair analogue $v(2,2,n)$, OEIS A007773~\cite{pairs} gives,
+for $n\ge7$,
+\[
+ v(2,2,n)=\frac{n^3-16n+\eta_n}{6},\qquad
+ \eta_n=\begin{cases}27& n\text{ odd},\\30& n\text{ even}.\end{cases}
+\]
+Montgomery~\cite[eq.~(11)]{mont} stated the formula as a conjecture
+in 1994. Brown credits the solution to H.~L. Montgomery, A.~M. Odlyzko
+and B. Poonen. For pairs the score is $4Q-V_1$.
+For triples the extra term $V_2$ in~\eqref{expand} couples positions
+two steps apart, so the pair formula does not determine our count.
+
+Dartboard design has a related optimization literature beginning
+with work such as Selkirk's~\cite{selkirk}. Cohen and Tonkes~\cite{ct}
+maximize $\sum_i|x_i-x_{i+1}|^p$ for $p\ge1$.
+Liao, Shieh and Tsai~\cite{lst} also consider several circles.
+At $p=2$ the single-circle objective is $V_1$, whereas maximizing
+our score minimizes $2V_1+V_2$.
+
+Starting with our labels $0,\ldots,n-1$, add one to each label.
+Each $t_i$ increases by three, so the score increases by
+$\sum_i(6t_i+9)=18\sigma+9n=9n^2$.
+Brown~\cite{brown} uses labels $1,\ldots,20$. His arrangement (b) is
+\[
+ (20,1,11,18,2,13,15,4,14,12,5,16,9,7,17,6,8,19,3,10).
+\]
+Its sums $30,31,32,33$ have frequencies $6,4,4,6$, giving $19874$.
+Brown argues for minimality by examining sums in this four-value
+alphabet. Such a restriction would need a separate justification to
+exclude all smaller scores. He also exhibits $25406$ by clustering
+large labels. To return to our convention, subtract one from each
+label. Brown's window sums total $3(1+\cdots+20)=630$, so the score
+decreases by $6\cdot630-9\cdot20=3600$, giving $16274$ and $21806$.
+Theorems~\ref{top} and~\ref{finite} prove that order (b) minimizes the score and that the clustered order
+maximizes it. There are
+$2766$ distinct scores. We make no classification of minimizing orders.
+A related problem of Anstee, Ferguson and Griggs~\cite{afg} minimizes
+the largest absolute deviation of a cyclic window sum from its mean.
+Here all squared deviations contribute, and we seek the whole support.
+
+\section{Why a loss of two is impossible}
+\subsection{One arrangement for every partial sum}
+Place the labels in decreasing order at positions
+$0,+1,-1,+2,-2,\ldots$ modulo $n$, stopping after $n$ placements.
+Call this order $P$. Equivalently, up to rotation and reversal, read
+the even labels upwards and the odd labels downwards. Indeed, indices
+two apart in the placement list lie on the same side of the origin,
+with the two smallest labels meeting at the far end.
+
+\begin{lemma}\label{major}
+For $n\ge5$ let $p$ be the window sums of $P$ in decreasing order
+and $q$ those of any competitor in nonincreasing order. Then
+$\sum_{i=1}^k p_i\ge\sum_{i=1}^k q_i$ for $1\le k\le n$, with
+equality at $n$.
+\end{lemma}
+\begin{proof}
+Index each window by its middle site. Choose $k$ centers, first with
+$2\le k\le n-2$. Let $\ell_j$ count the
+\emph{unchosen sites} strictly between successive centers in cyclic
+order, allowing zero. The centers cover themselves. In a gap only its
+first and last sites can be reached from a chosen center, and they
+coincide for a singleton. Thus the number of covered sites is
+\[
+ k+\sum_{j=1}^k\min(\ell_j,2)\ge k+2,
+ \qquad \sum_{j=1}^k\ell_j=n-k\ge2.
+\]
+Applying the same argument to the
+$n-k$ omitted centers leaves at most $k-2$ sites untouched by them.
+Only those sites can have chosen multiplicity three.
+
+The multiplicities sum to $3k$. In decreasing order their partial
+sums are bounded by those of
+\[
+ (\underbrace{3,\ldots,3}_{k-2},2,2,1,1,0,\ldots,0).
+\]
+Indeed, if $M_j$ denotes the sum of the $j$ largest multiplicities,
+then $M_j\le3j$ up to $j=k-2$, and the next multiplicity is at most
+two. The support bound leaves at least two positive entries after
+rank $k$ and at least one after rank $k+1$. Consequently
+\[
+ M_{k-1}\le3k-4,\qquad M_k\le3k-2,\qquad M_{k+1}\le3k-1 .
+\]
+These are exactly the partial sums displayed above, and from rank
+$k+2$ on the bound is the total $3k$. For example, for $n\ge6$ four consecutive
+centers give positive multiplicities $3,3,2,2,1,1$ after sorting.
+Pairing the largest multiplicities with the largest labels maximizes
+the scalar product, since swapping an inverted pair cannot decrease
+it. Replacing the sorted multiplicities by the displayed vector
+increases it weakly by summation by parts, each partial-sum gain
+being multiplied by a nonnegative difference of successive labels.
+
+In $P$ the first $k$ placements form an arc. Its two endpoints are
+placements $k-1,k$, its interior consists of the first $k-2$, and
+its two outside neighbors are placements $k+1,k+2$. Choose the arc as the set
+of centers. Its interior sites carry the $k-2$ largest labels with
+multiplicity three, its endpoints the next two with multiplicity two,
+and its outside neighbors the next two with multiplicity one.
+Thus the chosen windows attain the rearrangement bound. The sum of
+the largest $k$ windows is at least this large and by the bound is
+no larger. The same $P$ works for every $k$. For $k=1$ the three largest
+labels are consecutive, and for $k=n-1$ we can omit the window of
+the three smallest, also consecutive. The total is fixed.
+\end{proof}
+
+This lemma is a special case of discrete circular rearrangement.
+Yao and Mow~\cite[Theorem 1 and Remark 1]{ym} give the inequality and
+identify the earlier result of Pruss~\cite[Theorem 5.1]{pruss}.
+Take the two functions to be the indicator of the chosen centers
+and the labels, and the distance kernel to be $\mathbf1_{\{d\le1\}}$
+on the cycle. Their doubly indexed sum is precisely the selected total.
+Simultaneous symmetric decreasing rearrangement gives the placement
+above. The weak monotonicity in~\cite[eq.~(7c)]{ym} allows this
+indicator kernel. Their ordering in~\cite[eq.~(12)]{ym} places the
+labels in precisely the order defining $P$.
+Moreover, in the quadratic objective of~\cite[Section IV, eq.~(18)]{ym},
+taking the transition probabilities to be $1/3$ at distances zero
+and one and zero elsewhere gives $S/9$. Thus the maximizing order
+itself follows from earlier work. The elementary argument also identifies the coefficients we
+need to analyze near equality.
+
+\begin{corollary}
+For $n\ge5$ the same $P$ maximizes $\sum_i f(t_i)$ for every convex
+real function on $[3,3m-3]$.
+\end{corollary}
+\begin{proof}
+For each real $b$, $\sum_i(q_i-b)_+$ is the largest of
+$\sum_{i=1}^k q_i-kb$ over $0\le k\le n$, where $y_+=\max(y,0)$.
+Lemma~\ref{major} bounds this by the corresponding sum for $p$.
+Interpolate $f$ linearly between successive integers. The interpolant
+is affine plus a sum of such positive parts weighted by nonnegative
+slope increments. The affine contribution is fixed.
+\end{proof}
+
+For the square, evaluate~\eqref{expand} on $P$. The two turns between
+even and odd labels have step size one, all other steps have size two.
+At distance two, each turn gives differences one and three in absolute
+value, since one adjacent step agrees in direction and the other
+opposes it. No two-step path crosses both turns for $n\ge5$.
+All other differences have size four. At $n=5$, for instance,
+$(0,2,4,3,1)$ gives absolute two-step differences $4,1,3,3,1$. Thus
+$V_1=4n-6$ and $V_2=16n-44$, proving the maximum in Theorem~\ref{top}.
+
+\subsection{The forced transfer}
+For $n\ge6$ the entries of $p$, listed here in increasing order, are
+\begin{equation}\label{ordered}
+ 3,\ 4,\ (3j)_{j=2}^{m-2},\ 3m-4,\ 3m-3 .
+\end{equation}
+In fact a center labelled $j$ with $2\le j\le m-2$ has neighbors
+$j-2,j+2$. Centers $0,1$ give $3,4$, and the other end is complementary.
+
+Suppose $S=H_n-2$. With ranks again decreasing, let $\delta=p-q$
+and $D_k=\sum_{i=1}^k\delta_i$. Then
+\[
+ \delta\cdot q=\sum_{k=1}^{n-1}D_k(q_k-q_{k+1})\ge0,\qquad
+ 2=\|\delta\|_2^2+2\delta\cdot q .
+\]
+A nonzero integral vector of sum zero has squared norm at least two.
+Equality forces a single $+1$ and a single $-1$, in that order since
+$D_k\ge0$. At their ranks $i<j$ we have $q_i=q_j$ by the vanishing
+scalar product, hence $p_i-p_j=2$. In~\eqref{ordered} the only pairs
+at distance two are $4,6$ and their complements.
+Indeed the successive gaps are $1,2$, then one or more threes,
+then $2,1$. No two consecutive gaps sum to two. At $n=6$ the
+list is $3,4,6,9,11,12$. Complementing the
+competitor if necessary gives smallest sums
+\[
+                         3,\quad 5,\quad 5,\quad 9 .
+\]
+
+All three sums below six must involve zero. Their label sets are
+$\{0,1,2\}$, $\{0,1,4\}$ and $\{0,2,3\}$, since two distinct
+length-three arcs cannot have identical sites here. The two sets
+giving five meet only at zero, so their windows are the outer two
+of the three through zero. The middle window fixes its neighbors
+to be 1 and 2. Up to reversal this forces
+\[
+                   \cdots\quad 4,\ 1,\ 0,\ 2,\ 3\quad\cdots .
+\]
+At $n=6$ the remaining label is 5, so the other three windows
+sum to $10,12,10$ in cyclic order starting at label 2.
+The window across both ends is $(3,5,4)$. Hence the fourth
+smallest sum is 10, contradicting the required 9.
+
+For $n\ge7$ at least two outside labels separate the ends, so no
+window meets both ends. The three windows wholly inside the block
+are exactly those through zero. A window meeting the block in two
+sites must cross a boundary and therefore takes either $(4,1)$ or
+$(2,3)$. Either pair contributes five and the outside label contributes
+at least five. A window meeting the block in one site takes two
+distinct outside labels of sum at least eleven. A disjoint window
+has sum at least $5+6+7$. Again no window gives nine.
+
+To see what happens one step farther down, read $P$ locally as
+\[
+  \cdots,5,3,1,0,2,4,\cdots
+  \quad\longrightarrow\quad
+  \cdots,5,3,0,1,2,4,\cdots .
+\]
+These six sites are distinct even at $n=6$. Swapping 0 and 1
+changes only the two sums containing exactly one of them, from
+$9,6$ to $8,7$. The loss is $9^2+6^2-8^2-7^2=4$.
+Finally $(4,1,0,2,3)$ has sums $5,3,5,9,8$ and score $204=H_5-2$.
+This completes
+Theorem~\ref{top}.
+
+\section{A budget for the lower end}
+Define the doubled deviations and their energy by
+\[
+ u_i=2t_i-3m,\qquad E=\sum_i u_i^2=4S-9nm^2 .
+\]
+We also write $E(s)=4s-9nm^2$ for the energy at score $s$.
+The energy lattice has spacing eight. Put
+\[
+ d_i=x_{i+3}-x_i=(u_{i+1}-u_i)/2,\qquad
+ z_i=(u_i+u_{i+1})/2,\qquad A=\sum_i|d_i|,\quad Z=\sum_i|z_i|.
+\]
+Both half-combinations are integral. Write $g=\gcd(n,3)$, $h=\gcd(n,6)$.
+
+\begin{proposition}\label{budget}
+For every $n\ge1$,
+\[
+ r_i=(|d_i|-1)(|d_i|-2)+z_i^2,\qquad
+ E=3A-2n+\sum_i r_i\ \ge\ 4n-6g+Z
+ \ \ge\ 4n-6g+\left\lceil\frac{n-h}{3}\right\rceil .
+\]
+\end{proposition}
+\begin{proof}
+A step of size $j$ partitions the positions into $\gcd(n,j)$ cycles.
+On a cycle of length $b$ the labels have span at least $b-1$.
+The two arcs between extremes each contribute at least the span
+to the absolute variation, with zero variation on a singleton.
+Thus $\sum_i|x_{i+j}-x_i|\ge2(n-\gcd(n,j))$. In particular
+$A\ge2(n-g)$. Now $(u_i^2+u_{i+1}^2)/2=d_i^2+z_i^2$ and
+$r_i\ge |z_i|$ by integrality. Summation gives the identity and
+the first bound, including $E\ge4n-6g$.
+
+For step six we have
+\[
+ x_{i+6}-x_i=d_i+d_{i+3}=-z_i+2z_{i+1}-2z_{i+2}+z_{i+3}.
+\]
+Indeed expansion gives $(-u_i+u_{i+1}-u_{i+3}+u_{i+4})/2$.
+The triangle inequality summed around the circle gives $2(n-h)\le6Z$.
+Rounding up proves the result.
+\end{proof}
+
+For $n=1,2,3,4$ the energies are $0,2,0,20$, respectively, consistent
+even with repeated positions. At $n=17$ the refined bound gives
+$E\ge68$, hence $S\ge9809$, or $S\ge9810$ by parity.
+The stronger guess $Z\ge n-h$ fails. For instance, the recorded order
+at $L_{21}$ is
+\[
+ (3,9,20,0,11,18,1,12,16,2,13,14,4,10,15,6,8,17,5,7,19).
+\]
+The nonzero $|z_i|$ consist of eight ones and two threes, giving
+$14<18$. The search uses only the step-three bound, keeping all
+of $r_i$ in its local cost.
+
+\begin{lemma}\label{rotate}
+If cyclic weights $c_i$ have total at most $B$, some origin satisfies
+$n\sum_{i=0}^{j-1}c_i\le jB$ in the rotated order for every $1\le j\le n$.
+\end{lemma}
+\begin{proof}
+Extend the weights periodically and put $F(k)=\sum_{i=0}^{k-1}(nc_i-B)$.
+Choose $k$ maximizing $F$ over $0,\ldots,n-1$ and start with edge $k$.
+Then $F(k+j)\le F(k)$ directly if $k+j<n$. Otherwise
+$F(k+j)=F(k+j-n)+F(n)\le F(k+j-n)\le F(k)$.
+\end{proof}
+
+For an energy cap $C$, Proposition~\ref{budget} gives
+$\sum_i r_i\le B=C-4n+6g$ whenever $E\le C$. Apply
+Lemma~\ref{rotate} with $c_i=r_i$. In the search range $n\ge16$,
+$6n\le C\le7n$, we have $\lfloor B/n\rfloor\le4$.
+Hence $r_0\le4$, $|d_0|\le3$, $|z_0|\le2$ and
+$|u_0|=|z_0-d_0|\le5$. Complementation negates $u,d,z$ and
+preserves the prefix tests at the same origin. Exactly one of each
+complementary pair has $x_0<x_1$. This halves the paired search tree
+and preserves a representative of every eligible \emph{score}, possibly
+on the complementary cycle. Fixing $x_0=0$ as well would require a
+second choice of origin for which the prefix inequalities need not hold.
+
+\section{Computing the support}
+\subsection{An unrestricted reference recurrence}
+For $n\ge5$ fix $x_0=0$ by rotation and process each second label $b$
+separately. This is subset dynamic programming in the spirit of Held
+and Karp~\cite{hk}. The last two labels determine the next window,
+and $b$ is needed for closure. Store sets of costs, since minimizing
+over paths with the same state would discard possible scores.
+For $\lambda=\lfloor3m/2\rfloor$ charge a completed window
+$\phi(t)=(t-\lambda)(t-\lambda-1)/2$. The total charge at score $s$ is
+\[
+ J(s)=\bigl(s-(2\lambda+1)3\sigma+n\lambda(\lambda+1)\bigr)/2 .
+\]
+Thus $J(H_n)-J(s)=(H_n-s)/2$, the bit index in the final mask.
+The following recurrence uses $U$ for the set of labels already placed.
+For fixed $b$, $\mathcal D[U,i,j]$ stores all charges accumulated on
+prefixes starting with $(0,b)$, using exactly $U$ and ending with the
+ordered pair $(i,j)$. Adding a scalar to a set translates all its elements.
+\begin{verbatim}
+for b = 1,...,m:
+    clear all sets D
+    D[{0,b},0,b] = {0}
+    for (U,i,j) in increasing order of |U|:
+        for y outside U:
+            D[U union {y},j,y] |= D[U,i,j] + phi(i+j+y)
+        if |U| = n:
+            collect D[U,i,j] + phi(i+j) + phi(j+b)
+\end{verbatim}
+Here \verb!|=! denotes union. The implementation combines the first
+two extensions into initialization.
+For the prefix $(0,b,i,j)$ it stores $\phi(b+i)+\phi(b+i+j)$.
+Processing subsets by increasing binary mask also respects inclusion,
+since adding an element sets a previously zero bit. Induction on $|U|$ gives exactly
+the costs of all such prefixes, since deleting the last label inverts
+an extension and every continuation depends only on the state and $b$.
+The two final charges account for $(i,j,0)$ and $(j,0,b)$.
+Each prefix extends to a permutation, so nonnegative charges allow
+truncation at $J(H_n)$. With $\rho=n-2$ free labels the dense part
+has $\rho(\rho-1)2^{\rho-2}$ states per $b$, by choosing ordered endpoints
+and a subset of the others. Even one bit per state at $n=36$ would
+require $34\cdot33\cdot2^{32}$ bits per second label.
+
+\subsection{Exhaustion below a cap}
+For $16\le n\le36$ use a depth-first search. At length $k$, the current
+deviation $u$ belongs to the last completed window. Let $U_*$ denote
+the accumulated squares of completed deviations and $R_*$ the sum
+of charges $r_i$ on transitions already made. Start each distinct
+ordered triple satisfying $x_0<x_1$, $|u_0|\le5$ and $u_0^2\le C$
+with $(k,u,U_*,R_*)=(3,u_0,u_0^2,0)$.
+\begin{verbatim}
+visit(k,u,U*,R*):
+    if k = n:
+        score the entire cycle, including the two wrap windows
+        if E <= C: mark the score and retain the first order as seed
+        return
+    for nonzero d in [-m,m] by increasing r = (|d|-1)(|d|-2)+(u+d)^2:
+        if n(R*+r) > (k-2)B: break
+        y = x[k-3]+d
+        if y is out of range or already used: continue
+        v = u+2d
+        if U*+v^2 <= C: append y, visit(k+1,v,U*+v^2,R*+r), undo
+\end{verbatim}
+Here $z=u+d$ and the new edge is number $k-2$ counting from one.
+The sorted costs justify stopping the current list. Distinctness gives
+$d\ne0$, and the square test uses a subsum of $E$. Each recursion
+increases length. Lemma~\ref{rotate} and the complement argument
+supply an admissible path for every score below or at the cap.
+Omitting the closing prefix tests can only enlarge the search, and
+literal cyclic rescoring removes any false positives.
+
+\subsection{Filling the interval by construction}
+Take the maximizing order with even labels ascending, then odd labels
+descending. Permute the seven smallest labels in their slots in all
+$7!=5040$ ways. Additionally, starting from a low seed, place each
+target label in turn by swapping it into its target position. Before
+each placement try every sequence of at most two transpositions of
+positions, restoring the order after each trial. Include the final
+target. The primary path places from left to right. If needed, try the
+complemented seed and then the original seed with reverse placement.
+Each fixed position stays fixed along the underlying path. With
+$M=\binom n2$, at most $n(1+M+M^2)+1$ scores are evaluated per path.
+The resulting set $W$ proves presence only.
+
+For example, placing the first target label 0 swaps it with the
+current first label, unless already there. Subsequent placements
+leave that slot alone, although temporary trial swaps may use it.
+
+The initial choice $C=6n$ gives a linear allowance above the variation
+bound while keeping the tree small enough to try first. The ceiling
+$7n$ limits further work. Neither constant is assumed to bound the
+minimum. Let $F_C$ be the exhaustive low set. Retain $W$ across passes.
+\begin{verbatim}
+C = 6n, W = empty
+for pass = 1,2:
+    compute F_C from all eligible roots
+    augment W by the constructions above
+    check W below or at C against F_C and check any old overlap
+    G = energies above C through E(H_n) on the lattice
+        lacking witnesses, except E(H_n-2)
+    if G is empty: return F_C union W
+    if pass = 2: break
+    if F_C is empty: C = 7n
+    else if max G <= 7n: C = max G
+    else: break
+use full recurrence if n <= 17, otherwise stop without a result
+\end{verbatim}
+All comparisons with $C$ are in energy units. A witness of $H_n-2$,
+a constructed low score absent from $F_C$, or unequal exhaustive sets
+on the old range is an error. The fallback also checks inclusion of
+the witnesses and equality on the low range. Changing $C$ changes
+the prefix budget even at the root, so a second pass starts afresh.
+Taking $\max G$ when possible puts every unresolved point in the
+exhaustive range. An absent bit there can represent a genuine gap.
+Above the cap a failed construction leaves the point undecided.
+
+\section{Certification of the finite theorem}\label{cert}
+\begin{table}[tbp]
+\centering
+\caption{Endpoints and cardinalities for cyclic triples. Row 16 overlaps the
+historical table. Rows 17--36 extend it. In every row the omitted score is $H_n-2$.
+The last column is the doubled-deviation energy at the minimum.}
+\label{results}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $L_n$ & $H_n$ & $a(n)$ & $E(L_n)$\\
+\midrule
+16 & 8124 & 10832 & 1354 & 96 \\
+\midrule
+17 & 9816 & 13112 & 1648 & 96 \\
+18 & 11725 & 15689 & 1982 & 82 \\
+19 & 13881 & 18581 & 2350 & 120 \\
+20 & 16274 & 21806 & 2766 & 116 \\
+21 & 18924 & 25382 & 3229 & 96 \\
+22 & 21863 & 29327 & 3732 & 134 \\
+23 & 25081 & 33659 & 4289 & 136 \\
+24 & 28596 & 38396 & 4900 & 120 \\
+25 & 32440 & 43556 & 5558 & 160 \\
+26 & 36601 & 49157 & 6278 & 154 \\
+27 & 41101 & 55217 & 7058 & 136 \\
+28 & 45970 & 61754 & 7892 & 172 \\
+29 & 51200 & 68786 & 8793 & 176 \\
+30 & 56807 & 76331 & 9762 & 158 \\
+31 & 62825 & 84407 & 10791 & 200 \\
+32 & 69240 & 93032 & 11896 & 192 \\
+33 & 76074 & 102224 & 13075 & 168 \\
+34 & 83361 & 112001 & 14320 & 210 \\
+35 & 91089 & 122381 & 15646 & 216 \\
+36 & 99274 & 133382 & 17054 & 196 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What the computation actually used}
+The serial C17 program~\cite{project} used the direct small cases and the subset
+recurrence through 15, then the split search through 36. At
+\[
+                 n=19,22,25,28,29,31,34,35
+\]
+the first low set was empty and the search restarted at $7n$.
+All other split cases closed at $6n$. Each size required just one
+placement path once a seed was available. No full fallback was used.
+In separate development tests at 16, artificially suppressing a witness triggered
+a second search at energy 104 or a fallback for a gap at 120.
+At 18 an injected unresolved gap caused a stop. These tests concern
+the decision rules alone.
+
+The two production sessions ended at 30 and 36. Together they used
+about 204 seconds of active wall time, excluding the intervening pause,
+and about 203 seconds of CPU time on one thread (AMD Ryzen 9 7940HS,
+Linux Mint 22.3 on x86-64, kernel 7.0.0-56-generic, GCC 13.3.0, \texttt{-O3}).
+Peak reported resident memory was $65\,052$ KiB. Of
+$12\,479\,720\,082$ admitted prefixes, including triples and leaves
+across both caps (the final counter at each size includes any first pass), $6\,107\,031\,483$ were at 35 alone. The separate
+post-run validation including witness generation took about 12 seconds.
+Development tests are excluded from these timings.
+
+For the implemented domain, $|u_i|\le105$ and $S,E\le396900$.
+The partial square test limits stored search deviations to
+$\lfloor\sqrt{252}\rfloor=15$, within the move table's range $[-32,32]$.
+Label masks use 64 bits. The largest possible bit index is bounded by
+$\lfloor E(H_n)/8\rfloor$, which fits the allocated $640$ words of
+64 bits each (substitute the maximum formula for $5\le n\le36$).
+Bits below the actual minimum remain clear.
+The count is the number of set bits, irrespective of the mask width.
+The program checks the mask capacity and guards its 64-bit search counter.
+
+\subsection{A separate search for a smaller score}
+For each row of Table~\ref{results}, a C++17 validator takes the
+proposed minimum energy and sets $C'=E(L_n)-8$. This covers all
+possible smaller scores by parity. It uses the directed weight
+\[
+ w_i=u_i^2+3u_{i+1}^2-12|d_i|
+     =4r_i-8+u_{i+1}^2-u_i^2 .
+\]
+The second equality follows by doubling $u_i^2+u_{i+1}^2=2(d_i^2+z_i^2)$.
+On the complete circle $\sum_i w_i=4E-12A\le B_w=4C'-24(n-g)$
+for any counterexample. The bound $B_w$ itself can be negative.
+For example, $C'=88$ at both 16 and 17, giving $B_w=-8$ and $-32$,
+respectively. Lemma~\ref{rotate} requires no sign condition on the
+weights or their total bound. On a prefix of length $j$ the additional
+term $u_j^2-u_0^2$ survives. Thus the two tests can favor different
+origins even at the same cap.
+
+The validator takes \emph{all} ordered distinct triples and tries every
+nonzero jump from $-m$ to $m$ in order of increasing directed weight.
+It tests only unused in-range labels and $n\sum_{i<j} w_i\le jB_w$
+for the $j$ edges so far, starting at $i=0$. At fixed depth the first violation ends only that sorted list.
+There is no partial energy test, initial deviation filter or complement
+restriction. Lemma~\ref{rotate} still applies. Only $j=1,\ldots,n-3$ are tested as labels are appended.
+Dropping the last three inequalities, including $j=n$, relaxes
+the necessary conditions. Every counterexample
+would reach a leaf, where~\eqref{expand} checks the entire cycle.
+The table index $105+u$ uses a realized triple, so it lies in
+$[0,210]$. A prospective deviation becomes a table argument only
+after the new label has passed the range and distinctness checks.
+Even a prospective deviation before the range test has magnitude at
+most $105+70=175$, so $|w_i|<104000$ and $36^2\cdot104000<2^{31}$.
+The exclusion runs visited $264\,101\,342$ prefixes in total and
+found no counterexample. This is a separate implementation and
+traversal. The variation and rotation arguments remain common
+mathematical dependencies. Both implementations had the same author
+and assistance from the same AI system. The exclusion traversal uses
+no information from the supplied seed.
+
+\subsection{Checking positive evidence}
+For the constructive check the validator reuses the saved production
+seed at each size. It computes scores by~\eqref{expand} and tries the
+seven-label permutations. Of the production placement paths it uses
+only the primary left-to-right path with swaps, starting from the
+uncomplemented seed. It then searches for any remaining targets in
+increasing score order. For an
+unseen target $s$ it requires $E(s)\le7n$ and runs the directed search
+with cap $E(s)$ until a witness is found. An uncovered target above
+that limit or a failed search causes validation to fail. The final
+counter must show that all required scores have been emitted.
+In particular, the production test for missing scores above its cap
+alone would not detect a hole inside the low set. None of these
+positive searches is needed to justify a negative conclusion.
+A Python reader checks the permutation condition and recomputes
+literal cyclic scores. The retained certificate has one order per
+score, grouped by increasing $n$ and then increasing score, with
+$n$ label bytes per order. The uncompressed length is therefore
+$\sum_{n=16}^{36}n\,a(n)=4\,608\,165$ bytes.
+A further readback forms the window sums
+forwards, checks the expected progression and compares the resulting
+bit masks, including padding, with the original records.
+
+There are $154\,373$ such orders, of which $154\,373-1354=153\,019$
+belong to $17\le n\le36$. This verification of presence does not
+require trust in the seed selection. Separately, a literal permutation
+oracle agreed on full supports through 10, and the unrestricted
+recurrence agreed with the split method on the full supports at
+16 and 17. The recurrence shares the production code base.
+The post-run reader also checked the record chain, program identity,
+terminal search positions and both session tables. These consistency
+checks address transcription and record integrity. The consolidated
+b-file was derived from the production counts. Its external historical
+comparison covers indices 1 through 16 only. For indices 17 through
+36 the check against production consists of a separate lower
+exclusion and explicit witnesses for the entire claimed support.
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+The finite argument depends on correct execution of the exclusion
+search and witness checks. The recorded computation gives the endpoints in
+Table~\ref{results} and a permutation for each indicated lattice
+point except $H_n-2$. In particular the orders at $L_n$ give upper bounds on the minima.
+The directed searches exclude all lower scores. Literal evaluation
+of the witness archive checks presence throughout the claimed support,
+including the low region.
+Theorem~\ref{top} bounds the other end and excludes $H_n-2$. The inclusive lattice
+contains $1+(H_n-L_n)/2$ points, so deleting one gives the stated
+count. For example, at 36 the missing score is $133380$ and the
+count is $(133382-99274)/2=17054$.
+\end{proof}
+
+\section{Scope of the formal checks}
+Eight results in the namespace \texttt{A008782} were checked with
+Lean~\cite{lean} 4.36.0 and \texttt{Std}. For the correspondence below
+put $R_i=r_i-|z_i|=d_i^2-3|d_i|+2+z_i^2-|z_i|$, exactly
+the definition of \texttt{R} applied to $d_i,z_i$. Write
+$T_R=\sum_i R_i$ (the argument named
+\texttt{T} in the budget lemmas). The account identity supplied to
+these lemmas is $E=T_R+3A+Z-2n$.
+
+\begin{center}
+\begin{tabular}{@{}l p{0.72\linewidth}@{}}
+\toprule
+Theorem & Checked implication or construction\\
+\midrule
+\texttt{localCost} & From the half-sum and half-difference relations,
+$R_i\ge0$ and the local square identity.\\
+\texttt{searchBound} & From the account, step-three variation and cap,
+$T_R+Z\le C-4n+6g$.\\
+\texttt{budget} & With $n-h\le3Z$ also assumed,
+$3T_R\le3(C-4n+6g)-n+h$.\\
+\texttt{jumpSix} & Local four-term identity and triangle bound given
+the adjacent sums and end differences.\\
+\texttt{variation} & From $2(n-h)\le V\le6Z$ for absolute step-six
+variation $V$, infer $n-h\le3Z$.\\
+\texttt{peak} & A finite nonempty initial interval has a maximizing
+index for any integer-valued sequence.\\
+\texttt{rotation} & For $n>0$ and $F(n+i)\le F(i)$ for $0\le i\le n$,
+choose the origin of Lemma~\ref{rotate}.\\
+\texttt{unitLoss} & Given the isolated unit changes, ordered candidate
+entries, loss two and a nonnegative remainder, infer equal candidate
+entries, original difference two and zero remainder.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In \texttt{jumpSix} the algebra uses sums of adjacent inputs.
+Formally substitute five successive $u$'s and three doubled labels
+$2x_i,2x_{i+3},2x_{i+6}$. The adjacent sums become $2z$ and the
+end differences are doubled jumps. Divide both conclusions by two.
+This also works for even $n$, when the ordinary deviations $u_i/2$
+are half-integral. The axiom audit lists only propositional
+extensionality, quotient soundness and, in three results, classical choice
+(\texttt{localCost}, \texttt{unitLoss} and \texttt{jumpSix}).
+The cyclic span estimates, summations, period hypothesis,
+majorization, isolation of the transfer and local obstruction are
+proved by hand. The programs and numerical table lie outside the
+formal verification.
+
+\section{Conclusion}
+The table through 36 extends the initial b-file by the twenty
+consecutive counts from $a(17)=1648$ to $a(36)=17054$.
+For $16\le n\le36$, knowledge of the
+minimum suffices to recover the count. The lower gap at 15 shows why this reduction requires proof.
+Does every parity-compatible
+score from $L_n$ through $H_n-4$ continue to occur for $n>36$?
+Can $L_n$ itself be expressed by a general formula? The variation
+bounds leave room below the attained minima, and the constructive
+coverage is finite. The first index outside this verification is 37.
+
+\section*{Data availability}
+The computational materials are held locally pending public release.
+They include the source and build instructions, tabulated counts,
+support records, explicit orders, validation programs and results,
+and Lean proofs. The GitHub address in the references identifies the
+intended release repository. The Zenodo DOI is a placeholder to be
+replaced after first publication on Zenodo once the author supplies
+the verified official locator.
+
+\section*{AI use disclosure}
+Large language models were used as research and drafting assistants
+during the A008782 project in December 2026. OpenAI Codex assisted with
+analysis, software and drafting. External AI reviews included Claude,
+DeepSeek, Gemini, GLM, Grok, Muse Spark, MiniMax and Qwen. Versions
+reported by the systems include Claude Opus 5.6, GLM-5.3-Flash,
+Muse Spark 1.3 and MiniMax-M3.1-Flash. Exact versions were not
+consistently recorded or independently authenticated.
+
+\paragraph{Mathematical analysis.}
+Codex assisted in deriving and checking the coverage multiplicities,
+the obstruction around zero and the rotation bound. The explicit
+order at 21 tests the proposed stronger variation estimate.
+The Lean checks have the limited scope specified above.
+
+\paragraph{Algorithm and code.}
+Codex assisted with the subset recurrence, low-energy traversal,
+validator and tests. Claude, Gemini, GLM, Grok, Muse Spark, MiniMax and Qwen reviewed
+the code and its evidence, including interruption handling and the distinction between
+tested and observed branches. Carlo Corti ran the two production
+sessions. The numerical claims rest on local support records,
+permutation readback and exclusion searches. The author does not treat conversational assertions as numerical evidence.
+
+\paragraph{Manuscript.}
+Codex assisted with the English draft, source comparisons and
+cross-checks of the table against the validated b-file. Separate AI
+manuscript reviews drew attention to the sharp threshold at six,
+the swap giving a loss of four (Claude), the additional gap at 15
+and the literature on pairs. These suggestions were checked by
+direct calculation, inspection of the stored supports and consultation
+of the sources. Repeated use of the same model families limits
+the independence of review.
+Carlo Corti takes full scientific responsibility for the mathematical
+statements, algorithm, implementation, numerical results, validation
+boundaries and conclusions.
+
+\clearpage
+\appendix
+\section{Minimizers and inputs for reproduction}\label{inputs}
+Each character is one label, with digits for $0$ through $9$ and
+letters A through Z for $10$ through $35$. Read each string cyclically.
+The first order at each size is the witness at the minimum.
+The second is the production seed used in the constructive check.
+At 15 of the 21 sizes this seed has score strictly above the minimum.
+
+{\small
+\begin{verbatim}
+ n minimizing order                     production seed
+16 0D92AB37C54E61F8                     0D92AB37C54E61F8
+17 1E90G72F65D48C3AB                    1E90G72F65D48C3AB
+18 28G0AE1BD39C57F46H                   08G29E1BD3AC57F46H
+19 2CD3AE57F64H81I90GB                  08H37G56E94DC2BF1AI
+20 0J91I84H67F5AE3DC2GB                 0J91I84H67F5AE3DC2GB
+21 39K0BI1CG2DE4AF68H57J                0AJ1BH3CF2DE59G67I48K
+22 0AL29J57I86GB4FE3DH1CK               0AK29J57I86GB4FE3DH1CL
+23 1KC0MA2L95J87I6BG4EF3HD              1KC0MA2L95J87I6BG4EF3HD
+24 2BM0DK1EI3FG5CH6AJ78L49N             0BM2CK1EI3FG5DH6AJ78L49N
+25 2DN0CO1BM59L78KA6IE4HG3FJ            0BN3AM68K97JC5HF4GI2EL1DO
+26 1CP0EM2FJ3HG5ID6KA8L79N4BO           1CP0EM2FJ3HG5ID6KA8L79N4BO
+27 0HL2GK4FI7DJ8BM6AO59Q3CP1EN          0DP1EN2FL3HI5GJ6CK8AM79O4BQ
+28 0DR2CP5AO89MB7LE6JH4IK3GN1FQ         0DQ2CP5AO89MB7LE6JH4IK3GN1FR
+29 5CR2DS0FQ1GN3IK4JH6LE7MB9O8AP        0ER1FP2GN3IK5JH6LD8MB9O7AQ4CS
+30 2ET0FR1HO3IM4JK6GL8DN9AP7BQ5CS       0ES3CR6BP9AO8DM7GL5JK4IN2HQ1FT
+31 0FU1ET3DR7BQ9APC8NG6MI5LK4JO2HS      0ET3DS5CR8APB9NF7MH6LK4JO2IQ1GU
+32 1UG0VE3TD6SB9QACP8FN7IM5LK4OJ2RH     1UG0VE3TD6SB9QACP8FN7IM5LK4OJ2RH
+33 4EW1GV0IS2JQ3LN5KM7HO8FPACR9BT6DU    0GV1HT2IR3KO5LM6JN8FP9DQABS7CU4EW
+34 0GW3EV6DT9BSCAQF8PI7NL5MO4KR2JU1HX   0FX3EV6DT9BSCAQG8PI7NL5MO4KR2JU1HW
+35 5FX2GY0IW1JT3LQ4MN6OK7PH9REASCBU8DV  0HX1IV2JT3LQ5MN6OK8PG9REASBCU7DW4FY
+36 2HZ0IX1KU3LR4NO6MP7JQ9GSADTBCV8EW5FY 0HZ2GX5EW8DUBCTAFR9IQ7LO6NP4MS3KV1JY
+\end{verbatim}
+}
+For a direct check, verify both permutations and evaluate the first
+order literally. Its score gives an upper bound on the minimum.
+Minimality also requires excluding all smaller scores.
+
+The following test covers Theorem~\ref{finite} ($16\le n\le36$).
+The observations for $10\le n\le15$ use the subset recurrence
+separately and are not premises of that theorem.
+Give the C++ validator
+a separate input line for each invocation, consisting of $n$,
+$E(L_n)$ from Table~\ref{results} and the second order as $n$
+space-separated decimal integers. For example, at 16 the input is
+\begin{verbatim}
+16 96 0 13 9 2 10 11 3 7 12 5 4 14 6 1 15 8
+\end{verbatim}
+Require successful termination and check each output line as a score
+followed by a permutation. Recompute the cyclic score and require
+the set of outputs to equal the lattice in Theorem~\ref{finite}
+with its single deletion. Different runs may find different orders
+for a given score. The mathematical test compares the scores after
+checking each witness. Bytewise comparison with the retained orders
+is an optional check of exact reproduction under the original build
+conditions. Auditing the historical execution also requires the
+original records.
+
+\clearpage
+\begin{thebibliography}{99}
+\sloppy\raggedright
+\bibitem{afg}
+R. Anstee, R. Ferguson and J. R. Griggs,
+Permutations with low discrepancy consecutive $k$-sums,
+\emph{J. Combin. Theory Ser. A} \textbf{100} (2002), no. 2, 302--321.
+\url{https://doi.org/10.1006/jcta.2002.3304}.
+
+\bibitem{brown}
+K. Brown, \emph{The Dartboard Sequence}, MathPages,
+\url{https://www.mathpages.com/home/kmath025.htm}, accessed December 29, 2026.
+
+\bibitem{pairs}
+K. S. Brown and H. L. Montgomery, A007773,
+\emph{The On-Line Encyclopedia of Integer Sequences}, revision 30,
+September 22, 2025. Further terms by D. W. Wilson, October 27, 2000.
+\url{https://oeis.org/A007773}, accessed December 29, 2026.
+
+\bibitem{ct}
+G. L. Cohen and E. Tonkes, Dartboard arrangements,
+\emph{Electron. J. Combin.} \textbf{8} (2001), no. 2, R4.
+\url{https://doi.org/10.37236/1603}.
+
+\bibitem{project}
+C. Corti, \emph{The spectrum of sums of squared cyclic triple sums and OEIS A008782},
+Planned GitHub repository and Zenodo archive, 2026.
+\url{https://github.com/carcorti/A008782} and
+\url{https://doi.org/10.5281/zenodo.xxxxxxxx}
+(provisional DOI placeholder).
+
+\bibitem{lean}
+L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming
+language, in \emph{Automated Deduction -- CADE 28},
+Lecture Notes in Computer Science \textbf{12699}, Springer, 2021, 625--635.
+\url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+
+\bibitem{oeis}
+O. G\'erard, A008782, \emph{The On-Line Encyclopedia of Integer Sequences},
+revision 21, October 30, 2022.
+\url{https://oeis.org/A008782} and
+\url{https://oeis.org/history?seq=A008782}, accessed December 29, 2026.
+
+\bibitem{hk}
+M. Held and R. M. Karp, A dynamic programming approach to sequencing
+problems, \emph{J. Soc. Indust. Appl. Math.} \textbf{10} (1962),
+no. 1, 196--210. DOI 10.1137/0110015.
+
+\bibitem{lst}
+Y.-J. Liao, M.-Z. Shieh and S.-C. Tsai,
+Arranging numbers on circles to reach maximum total variations,
+\emph{Electron. J. Combin.} \textbf{14} (2007), no. 1, R47.
+\url{https://doi.org/10.37236/965}.
+
+\bibitem{mont}
+H. L. Montgomery, \emph{Kevin Brown's enumeration problem},
+manuscript, October 4, 1994, annotated scan hosted by OEIS,
+\url{https://oeis.org/A007773/a007773.pdf}.
+
+\bibitem{pruss}
+A. R. Pruss, Discrete convolution-rearrangement inequalities and the
+Faber-Krahn inequality on regular trees, \emph{Duke Math. J.}
+\textbf{91} (1998), no. 3, 463--514.
+\url{https://doi.org/10.1215/S0012-7094-98-09119-0}.
+
+\bibitem{selkirk}
+K. Selkirk, Re-designing the dartboard,
+\emph{Math. Gaz.} \textbf{60} (1976), no. 413, 171--178.
+\url{https://doi.org/10.2307/3617473}.
+
+\bibitem{ym}
+Y. Yao and W. H. Mow, Optimal index assignment for scalar quantizers
+and M-PSK via a discrete convolution-rearrangement inequality,
+\emph{2021 IEEE International Symposium on Information Theory},
+2021, 1153--1158. DOI 10.1109/ISIT45174.2021.9517984.
+Theorem numbering follows arXiv:2010.10300v4.
+Preprint DOI \url{https://doi.org/10.48550/arXiv.2010.10300}.
+\end{thebibliography}
+\end{document}

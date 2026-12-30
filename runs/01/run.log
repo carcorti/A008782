@@ -1,0 +1,51 @@
+{"event":"start","cmd":["src/a008782","run","30","runs/01/dat","3000"],"env":{"PATH":"/usr/bin:/bin","LC_ALL":"C","OMP_NUM_THREADS":"1"},"build":"46325145f89ba3c2009912df460f2582c7517c102ab282d46e684823b1d00e7d","utc":"2026-12-29T16:54:56.001469+00:00"}
+COMMITTED n=1 mode=1 cap=0 nodes=0 root=0 seconds=0.003 rate=0 rss_KiB=22968 remaining=3000.0
+COMMITTED n=2 mode=1 cap=0 nodes=0 root=0 seconds=0.003 rate=0 rss_KiB=22968 remaining=3000.0
+COMMITTED n=3 mode=1 cap=0 nodes=0 root=0 seconds=0.003 rate=0 rss_KiB=22968 remaining=3000.0
+COMMITTED n=4 mode=1 cap=0 nodes=0 root=0 seconds=0.003 rate=0 rss_KiB=22968 remaining=3000.0
+COMMITTED n=5 mode=1 cap=0 nodes=0 root=0 seconds=0.003 rate=0 rss_KiB=22968 remaining=3000.0
+COMMITTED n=6 mode=1 cap=0 nodes=0 root=0 seconds=0.003 rate=0 rss_KiB=22968 remaining=3000.0
+COMMITTED n=7 mode=1 cap=0 nodes=0 root=0 seconds=0.003 rate=0 rss_KiB=22968 remaining=3000.0
+COMMITTED n=8 mode=1 cap=0 nodes=0 root=0 seconds=0.003 rate=0 rss_KiB=22968 remaining=3000.0
+COMMITTED n=9 mode=1 cap=0 nodes=0 root=0 seconds=0.003 rate=0 rss_KiB=22968 remaining=3000.0
+COMMITTED n=10 mode=1 cap=0 nodes=0 root=0 seconds=0.004 rate=0 rss_KiB=22968 remaining=3000.0
+COMMITTED n=11 mode=1 cap=0 nodes=0 root=0 seconds=0.007 rate=0 rss_KiB=22968 remaining=3000.0
+COMMITTED n=12 mode=1 cap=0 nodes=0 root=0 seconds=0.017 rate=0 rss_KiB=22968 remaining=2999.9
+COMMITTED n=13 mode=1 cap=0 nodes=0 root=0 seconds=0.055 rate=0 rss_KiB=22968 remaining=2999.9
+COMMITTED n=14 mode=1 cap=0 nodes=0 root=0 seconds=0.184 rate=0 rss_KiB=24876 remaining=2999.7
+COMMITTED n=15 mode=1 cap=0 nodes=0 root=0 seconds=0.829 rate=0 rss_KiB=65052 remaining=2998.9
+COMMITTED n=16 mode=2 cap=96 nodes=102359 root=4096 seconds=0.007 rate=15001962 rss_KiB=65052 remaining=2998.9
+COMMITTED n=17 mode=2 cap=102 nodes=136663 root=4913 seconds=0.008 rate=16471298 rss_KiB=65052 remaining=2998.9
+COMMITTED n=18 mode=2 cap=108 nodes=895556 root=5832 seconds=0.023 rate=38375850 rss_KiB=65052 remaining=2998.8
+n=19 C=114 max_gap=18840 seed=0
+COMMITTED n=19 mode=2 cap=133 nodes=2833131 root=6859 seconds=0.060 rate=47359858 rss_KiB=65052 remaining=2998.8
+COMMITTED n=20 mode=2 cap=120 nodes=589020 root=8000 seconds=0.020 rate=30090231 rss_KiB=65052 remaining=2998.8
+COMMITTED n=21 mode=2 cap=126 nodes=2696051 root=9261 seconds=0.060 rate=44932305 rss_KiB=65052 remaining=2998.7
+n=22 C=132 max_gap=29910 seed=0
+COMMITTED n=22 mode=2 cap=154 nodes=14035774 root=10648 seconds=0.258 rate=54455041 rss_KiB=65052 remaining=2998.4
+COMMITTED n=23 mode=2 cap=138 nodes=1369572 root=12167 seconds=0.043 rate=32149885 rss_KiB=65052 remaining=2998.4
+COMMITTED n=24 mode=2 cap=144 nodes=10896032 root=13824 seconds=0.205 rate=53161057 rss_KiB=65052 remaining=2998.2
+n=25 C=150 max_gap=44544 seed=0
+COMMITTED n=25 mode=2 cap=175 nodes=64930411 root=15625 seconds=1.147 rate=56631172 rss_KiB=65052 remaining=2997.0
+COMMITTED n=26 mode=2 cap=156 nodes=4633436 root=17576 seconds=0.105 rate=44212840 rss_KiB=65052 remaining=2996.9
+COMMITTED n=27 mode=2 cap=162 nodes=25634580 root=19683 seconds=0.469 rate=54706444 rss_KiB=65052 remaining=2996.5
+n=28 C=168 max_gap=63228 seed=0
+COMMITTED n=28 mode=2 cap=196 nodes=264279662 root=21952 seconds=4.345 rate=60820887 rss_KiB=65052 remaining=2992.1
+n=29 C=174 max_gap=70440 seed=0
+COMMITTED n=29 mode=2 cap=203 nodes=434351289 root=24389 seconds=7.349 rate=59100420 rss_KiB=65052 remaining=2984.8
+COMMITTED n=30 mode=2 cap=180 nodes=75776227 root=27000 seconds=1.230 rate=61604511 rss_KiB=65052 remaining=2983.5
+{"event":"end","rc":0,"target":30,"records":{"end":30,"chain":"89a71f26c2e00c85ad9ca94151cf6fa36a2297ec9fafa79526ea8767939a8205","state":null},"stdout":"1 1\n2 1\n3 1\n4 1\n5 8\n6 17\n7 55\n8 110\n9 184\n10 272\n11 384\n12 522\n13 681\n14 874\n15 1101\n16 1354\n17 1648\n18 1982\n19 2350\n20 2766\n21 3229\n22 3732\n23 4289\n24 4900\n25 5558\n26 6278\n27 7058\n28 7892\n29 8793\n30 9762\n","wall":16.458651760000066,"cpu":16.353512,"rss_KiB":65052,"utc":"2026-12-29T16:55:12.465420+00:00"}
+{"event":"start","cmd":["src/a008782","run","36","runs/01/dat","3000"],"env":{"PATH":"/usr/bin:/bin","LC_ALL":"C","OMP_NUM_THREADS":"1"},"build":"46325145f89ba3c2009912df460f2582c7517c102ab282d46e684823b1d00e7d","utc":"2026-12-29T16:55:58.569696+00:00"}
+n=31 C=186 max_gap=86448 seed=0
+COMMITTED n=31 mode=2 cap=217 nodes=1062686429 root=29791 seconds=17.778 rate=59776579 rss_KiB=22948 remaining=2982.2
+COMMITTED n=32 mode=2 cap=192 nodes=24903851 root=32768 seconds=0.468 rate=53221643 rss_KiB=22948 remaining=2981.8
+COMMITTED n=33 mode=2 cap=198 nodes=145931282 root=35937 seconds=2.464 rate=59223716 rss_KiB=22948 remaining=2979.3
+n=34 C=204 max_gap=114690 seed=0
+n=34 cap=238 nodes=2554414965 root=13779
+COMMITTED n=34 mode=2 cap=238 nodes=3808956868 root=39304 seconds=59.822 rate=63671277 rss_KiB=22948 remaining=2919.5
+n=35 C=210 max_gap=125304 seed=0
+n=35 cap=245 nodes=2445734946 root=9165
+n=35 cap=245 nodes=4883412002 root=20485
+COMMITTED n=35 mode=2 cap=245 nodes=6107031483 root=42875 seconds=100.263 rate=60910361 rss_KiB=22948 remaining=2819.2
+COMMITTED n=36 mode=2 cap=216 nodes=427050406 root=46656 seconds=6.260 rate=68219701 rss_KiB=22948 remaining=2812.9
+{"event":"end","rc":0,"target":36,"records":{"end":36,"chain":"08d546dd099ed60f8c689cea275b224f947a1fede06c4697f1f6b6bea7cc6ae4","state":null},"stdout":"1 1\n2 1\n3 1\n4 1\n5 8\n6 17\n7 55\n8 110\n9 184\n10 272\n11 384\n12 522\n13 681\n14 874\n15 1101\n16 1354\n17 1648\n18 1982\n19 2350\n20 2766\n21 3229\n22 3732\n23 4289\n24 4900\n25 5558\n26 6278\n27 7058\n28 7892\n29 8793\n30 9762\n31 10791\n32 11896\n33 13075\n34 14320\n35 15646\n36 17054\n","wall":187.06290412100134,"cpu":187.010495,"rss_KiB":22948,"utc":"2026-12-29T16:59:05.638842+00:00"}

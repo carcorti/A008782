@@ -1,0 +1,58 @@
+n=16 excluded_through=88 prefixes=73384 minimum 8124 H 10832 count 1354
+n=17 excluded_through=88 prefixes=55018 minimum 9816 H 13112 count 1648
+n=18 excluded_through=74 prefixes=18812 minimum 11725 H 15689 count 1982
+n=19 excluded_through=112 prefixes=568380 minimum 13881 H 18581 count 2350
+n=20 excluded_through=108 prefixes=225238 minimum 16274 H 21806 count 2766
+n=21 excluded_through=88 prefixes=77900 minimum 18924 H 25382 count 3229
+n=22 excluded_through=126 prefixes=1648296 minimum 21863 H 29327 count 3732
+n=23 excluded_through=128 prefixes=632626 minimum 25081 H 33659 count 4289
+n=24 excluded_through=112 prefixes=129836 minimum 28596 H 38396 count 4900
+n=25 excluded_through=152 prefixes=7227650 minimum 32440 H 43556 count 5558
+n=26 excluded_through=146 prefixes=2078412 minimum 36601 H 49157 count 6278
+n=27 excluded_through=128 prefixes=428582 minimum 41101 H 55217 count 7058
+n=28 excluded_through=164 prefixes=11727598 minimum 45970 H 61754 count 7892
+n=29 excluded_through=168 prefixes=11594382 minimum 51200 H 68786 count 8793
+n=30 excluded_through=150 prefixes=1024752 minimum 56807 H 76331 count 9762
+n=31 excluded_through=192 prefixes=67574508 minimum 62825 H 84407 count 10791
+n=32 excluded_through=184 prefixes=14385432 minimum 69240 H 93032 count 11896
+n=33 excluded_through=160 prefixes=1041150 minimum 76074 H 102224 count 13075
+n=34 excluded_through=202 prefixes=73372426 minimum 83361 H 112001 count 14320
+n=35 excluded_through=208 prefixes=62796038 minimum 91089 H 122381 count 15646
+n=36 excluded_through=188 prefixes=7420922 minimum 99274 H 133382 count 17054
+1 1
+2 1
+3 1
+4 1
+5 8
+6 17
+7 55
+8 110
+9 184
+10 272
+11 384
+12 522
+13 681
+14 874
+15 1101
+16 1354
+17 1648
+18 1982
+19 2350
+20 2766
+21 3229
+22 3732
+23 4289
+24 4900
+25 5558
+26 6278
+27 7058
+28 7892
+29 8793
+30 9762
+31 10791
+32 11896
+33 13075
+34 14320
+35 15646
+36 17054
+POSTRUN PASS
